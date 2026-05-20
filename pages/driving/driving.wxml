@@ -1,0 +1,48 @@
+<!--pages/driving/driving.wxml - GPS驾驶记录页面-->
+
+<view class="container">
+
+  <!-- 未开始驾驶 -->
+  <view class="drive-idle" wx:if="{{!isDriving}}">
+    <view class="idle-icon">🚗</view>
+    <view class="idle-title">准备出发</view>
+    <view class="idle-text">点击下方按钮开始记录行程</view>
+    <view class="idle-hint">需要开启GPS定位权限</view>
+
+    <button class="start-btn" bindtap="startDrive">
+      <view class="start-btn-icon">▶</view>
+      <view class="start-btn-text">出发</view>
+    </button>
+  </view>
+
+  <!-- 驾驶中 -->
+  <view class="drive-active" wx:if="{{isDriving}}">
+    <!-- 速度表盘 -->
+    <view class="speedometer">
+      <view class="speed-value">{{currentSpeed}}</view>
+      <view class="speed-unit">km/h</view>
+    </view>
+
+    <!-- 行程数据 -->
+    <view class="drive-stats">
+      <view class="stat-item">
+        <view class="stat-value">{{distance}}</view>
+        <view class="stat-label">行驶里程 (km)</view>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <view class="stat-value">{{elapsedStr}}</view>
+        <view class="stat-label">耗时</view>
+      </view>
+    </view>
+
+    <!-- 控制按钮 -->
+    <view class="drive-controls">
+      <button class="control-btn stop-btn" bindtap="stopDrive" disabled="{{!canStop}}">
+        <view class="stop-icon">⏹</view>
+        <view>结束行程</view>
+      </button>
+    </view>
+  </view>
+
+</view>

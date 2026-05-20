@@ -1,0 +1,156 @@
+/* pages/maintenance/maintenance.wxss */
+
+.container { padding: 20rpx; padding-bottom: 40rpx; }
+
+.mileage-bar {
+  text-align: center;
+  padding: 26rpx;
+  margin: 0 20rpx 24rpx;
+  background: #2c2c2e;
+  border-radius: 14rpx;
+  border: 0.5rpx solid #38383a;
+}
+
+.mileage-label { font-size: 26rpx; color: #98989d; }
+.mileage-value { font-size: 32rpx; font-weight: 650; color: #d1d1d6; margin-left: 10rpx; }
+
+.part-card { margin-bottom: 22rpx; }
+
+.part-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22rpx;
+}
+
+.part-name-row { display: flex; align-items: center; gap: 14rpx; }
+
+.part-name {
+  font-size: 30rpx;
+  font-weight: 550;
+  color: #f5f5f7;
+}
+
+.part-custom-tag {
+  font-size: 20rpx;
+  color: #d1d1d6;
+  background: rgba(255,255,255,0.06);
+  padding: 2rpx 14rpx;
+  border-radius: 12rpx;
+}
+
+.part-actions { display: flex; gap: 22rpx; }
+
+.action-edit {
+  width: 52rpx; height: 52rpx; line-height: 52rpx;
+  text-align: center;
+  background: rgba(255,255,255,0.05);
+  border-radius: 50%;
+  font-size: 28rpx;
+  color: #98989d;
+}
+
+.action-delete {
+  width: 52rpx; height: 52rpx; line-height: 52rpx;
+  text-align: center;
+  background: rgba(255,69,58,0.1);
+  border-radius: 50%;
+  font-size: 28rpx;
+  color: #ff453a;
+}
+
+.status-dot-normal { width:12rpx; height:12rpx; border-radius:50%; background:#30d158; }
+.status-dot-danger { width:12rpx; height:12rpx; border-radius:50%; background:#ff453a; }
+.status-dot-overdue { width:12rpx; height:12rpx; border-radius:50%; background:#d70015; }
+.status-dot-unknown { width:12rpx; height:12rpx; border-radius:50%; background:#ff9f0a; }
+
+.progress-bar {
+  height: 6rpx;
+  background: rgba(255,255,255,0.08);
+  border-radius: 3rpx;
+  margin-bottom: 22rpx;
+  overflow: hidden;
+}
+
+.progress-fill { height: 100%; border-radius: 3rpx; transition: width 0.5s ease; }
+.fill-normal { background: #30d158; }
+.fill-danger { background: #ff453a; }
+.fill-overdue { background: #d70015; }
+.fill-unknown { background: #636366; width: 0; }
+
+.part-details { margin-bottom: 22rpx; }
+
+.detail-row { display: flex; margin-bottom: 12rpx; }
+.detail-item { flex: 1; }
+.detail-label { font-size: 24rpx; color: #98989d; margin-right: 12rpx; }
+.detail-value { font-size: 26rpx; color: #f5f5f7; }
+
+.status-normal { color: #30d158; }
+.status-danger { color: #ff453a; }
+.status-overdue { color: #d70015; font-weight: 550; }
+.status-unknown { color: #ff9f0a; }
+
+.replace-btn {
+  width: 100%;
+  padding: 22rpx;
+  background: rgba(255,255,255,0.06);
+  color: #d1d1d6;
+  border: 0.5rpx solid #38383a;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.add-part-btn {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10rpx;
+  padding: 32rpx; margin: 24rpx;
+  border: 1rpx dashed #38383a;
+  border-radius: 16rpx;
+  color: #98989d;
+  font-size: 28rpx;
+}
+
+.add-icon { font-size: 36rpx; font-weight: 300; }
+
+/* 弹窗 */
+.modal-wrapper {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 40rpx;
+}
+
+.modal-mask {
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(8rpx);
+}
+
+.modal-content {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 600rpx;
+  background: #1c1c1e;
+  border-radius: 24rpx;
+  padding: 44rpx;
+  border: 0.5rpx solid #38383a;
+}
+
+.modal-title {
+  font-size: 34rpx; font-weight: 600;
+  color: #f5f5f7;
+  letter-spacing: 0.03em;
+  margin-bottom: 32rpx;
+  text-align: center;
+}
+
+.modal-actions { display: flex; gap: 20rpx; margin-top: 44rpx; }
+.modal-actions button { flex: 1; }
+
+.current-value {
+  font-size: 23rpx;
+  color: #98989d;
+  margin-bottom: 10rpx;
+  padding-left: 4rpx;
+}

@@ -1,0 +1,74 @@
+<!--pages/statistics/statistics.wxml - 月度统计页面-->
+
+<view class="container">
+
+  <!-- 月份选择 -->
+  <view class="month-selector card">
+    <view class="selector-row">
+      <view class="selector-item">
+        <view class="selector-label">年份</view>
+        <picker mode="selector" range="{{yearRange}}" bindchange="onYearChange">
+          <view class="selector-value">{{selectedYear}} 年</view>
+        </picker>
+      </view>
+      <view class="selector-item">
+        <view class="selector-label">月份</view>
+        <picker mode="selector" range="{{monthRange}}" bindchange="onMonthChange">
+          <view class="selector-value">{{selectedMonth}} 月</view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计概览 -->
+  <view class="stats-overview card">
+    <view class="stat-card-main">
+      <view class="stat-main-label">当月实际油费</view>
+      <view class="stat-main-value">¥{{actualCost}}</view>
+    </view>
+
+    <view class="stat-row">
+      <view class="stat-cell">
+        <view class="stat-cell-value">{{totalDistance}}</view>
+        <view class="stat-cell-label">总行驶里程 (km)</view>
+      </view>
+      <view class="stat-cell">
+        <view class="stat-cell-value">¥{{weightedAvgCost}}</view>
+        <view class="stat-cell-label">每公里油费（加权）</view>
+      </view>
+    </view>
+
+    <view class="formula-hint" wx:if="{{!hasRecords}}">
+      ⚠️ 当月无加油记录，沿用上月每公里油费计算
+    </view>
+  </view>
+
+  <!-- 当月记录列表 -->
+  <view class="records-section" wx:if="{{fuelRecords.length > 0}}">
+    <view class="section-title">当月加油记录</view>
+    <view class="record-item card" wx:for="{{fuelRecords}}" wx:key="id">
+      <view class="record-header">
+        <view class="record-date">{{item.dateStr}}</view>
+        <view class="record-full" wx:if="{{item.isFullTank}}">已加满</view>
+      </view>
+      <view class="record-body">
+        <view class="record-detail">
+          <text class="detail-label">加油量：</text>{{item.liters}} L
+        </view>
+        <view class="record-detail">
+          <text class="detail-label">单价：</text>¥{{item.unitPrice}}/L
+        </view>
+        <view class="record-detail">
+          <text class="detail-label">总价：</text>¥{{item.totalPrice}}
+        </view>
+        <view class="record-detail">
+          <text class="detail-label">里程：</text>{{item.mileage}} km
+        </view>
+        <view class="record-detail" wx:if="{{item.costPerKm !== null}}">
+          <text class="detail-label">每公里油费：</text>¥{{item.costPerKm}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,61 @@
+<!--pages/refuel/refuel.wxml - 加油记录列表-->
+
+<view class="container">
+
+  <!-- 汇总 -->
+  <view class="summary-card card" wx:if="{{totalCount > 0}}">
+    <view class="summary-row">
+      <view class="summary-item">
+        <view class="summary-value">{{totalCount}}</view>
+        <view class="summary-label">加油次数</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">{{totalLiters}}L</view>
+        <view class="summary-label">累计油量</view>
+      </view>
+      <view class="summary-item">
+        <view class="summary-value">¥{{totalCost}}</view>
+        <view class="summary-label">累计花费</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 记录列表 -->
+  <view class="records-list">
+    <view class="record-card card" wx:for="{{fuelRecords}}" wx:key="id">
+      <view class="record-top">
+        <view class="record-date">{{item.dateStr}}</view>
+        <view class="record-tags">
+          <view class="tag-full" wx:if="{{item.isFullTank}}">已加满</view>
+        </view>
+      </view>
+      <view class="record-main">
+        <view class="record-amount">{{item.liters}} L</view>
+        <view class="record-price">¥{{item.totalPrice}}</view>
+      </view>
+      <view class="record-info">
+        <text class="info-item">单价 ¥{{item.unitPrice}}/L</text>
+        <text class="info-sep">·</text>
+        <text class="info-item">里程 {{item.mileage}} km</text>
+        <block wx:if="{{item.costPerKm !== null}}">
+          <text class="info-sep">·</text>
+          <text class="info-item highlight">¥{{item.costPerKm}}/km</text>
+        </block>
+      </view>
+      <view class="record-delete" data-id="{{item.id}}" bindtap="onDeleteRecord">删除</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{totalCount === 0}}">
+    <view class="icon">⛽</view>
+    <view class="text">暂无加油记录</view>
+    <view class="sub-text">点击下方按钮添加第一条记录</view>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-fab" bindtap="onAddFuel">
+    <text class="fab-icon">+</text>
+  </view>
+
+</view>

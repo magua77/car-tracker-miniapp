@@ -1,0 +1,134 @@
+<!--pages/maintenance/maintenance.wxml - 保养提醒页面-->
+
+<view class="container">
+
+  <!-- 总里程 -->
+  <view class="mileage-bar">
+    <text class="mileage-label">当前总里程：</text>
+    <text class="mileage-value">{{totalMileage}} km</text>
+  </view>
+
+  <!-- 保养部件列表 -->
+  <view class="parts-list">
+    <view
+      class="part-card card"
+      wx:for="{{partsStatus}}"
+      wx:key="id"
+    >
+      <!-- 部件头部 -->
+      <view class="part-header">
+        <view class="part-name-row">
+          <view class="status-dot-{{item.status}}"></view>
+          <view class="part-name">{{item.name}}</view>
+          <view class="part-custom-tag" wx:if="{{item.isCustom}}">自定义</view>
+        </view>
+        <view class="part-actions">
+          <view class="action-edit" data-id="{{item.id}}" bindtap="onEditPart">✎</view>
+          <view class="action-delete" wx:if="{{item.isCustom}}" data-id="{{item.id}}" bindtap="onDeletePart">✕</view>
+        </view>
+      </view>
+
+      <!-- 进度条 -->
+      <view class="progress-bar">
+        <view
+          class="progress-fill {{item.status === 'overdue' ? 'fill-overdue' : (item.status === 'danger' ? 'fill-danger' : (item.status === 'unknown' ? 'fill-unknown' : 'fill-normal'))}}"
+          style="width: {{item.lastReplaceMileage === null ? 0 : (totalMileage - item.lastReplaceMileage) / item.cycleKm * 100 > 100 ? 100 : (totalMileage - item.lastReplaceMileage) / item.cycleKm * 100}}%"
+        ></view>
+      </view>
+
+      <!-- 详情 -->
+      <view class="part-details">
+        <view class="detail-row">
+          <view class="detail-item">
+            <text class="detail-label">更换周期</text>
+            <text class="detail-value">{{item.cycleKm}} km</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">提醒阈值</text>
+            <text class="detail-value">{{item.alertThresholdKm}} km</text>
+          </view>
+        </view>
+        <view class="detail-row">
+          <view class="detail-item">
+            <text class="detail-label">上次更换</text>
+            <text class="detail-value">{{item.lastReplaceMileage === null ? '未记录' : item.lastReplaceMileage + ' km'}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label status-{{item.status}}">
+              <block wx:if="{{item.status === 'unknown'}}">状态未知</block>
+              <block wx:elif="{{item.status === 'overdue'}}">已超期 {{-item.remainingKm}} km</block>
+              <block wx:elif="{{item.status === 'danger'}}">即将到期</block>
+              <block wx:else>正常</block>
+            </text>
+            <text class="detail-value" wx:if="{{item.remainingKm !== null}}">{{item.remainingKm > 0 ? '剩' : '超'}}{{Math.abs(item.remainingKm)}} km</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 操作 -->
+      <button class="replace-btn" data-id="{{item.id}}" bindtap="onMarkReplaced">✓ 已更换</button>
+    </view>
+  </view>
+
+  <!-- 新增部件按钮 -->
+  <view class="add-part-btn" bindtap="onShowAddPart">
+    <text class="add-icon">+</text>
+    <text>新增自定义部件</text>
+  </view>
+
+</view>
+
+<!-- 新增部件弹窗 -->
+<view class="modal-wrapper" wx:if="{{showAddPart}}">
+  <view class="modal-mask" bindtap="closeAdd"></view>
+  <view class="modal-content">
+    <view class="modal-title">新增保养部件</view>
+
+    <view class="form-group">
+      <view class="form-label">部件名称</view>
+      <input class="form-input" placeholder="例如：雨刮器" placeholder-style="color:#555;" style="color:#fff;" cursor-spacing="120" adjust-position="{{true}}" bindinput="onNewPartName" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">更换周期（公里）</view>
+      <input class="form-input" type="number" placeholder="例如：30000" placeholder-style="color:#555;" style="color:#fff;" cursor-spacing="120" adjust-position="{{true}}" bindinput="onNewPartCycle" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">提醒阈值（公里）</view>
+      <input class="form-input" type="number" placeholder="默认 500" placeholder-style="color:#555;" style="color:#fff;" cursor-spacing="120" adjust-position="{{true}}" bindinput="onNewPartThreshold" />
+    </view>
+
+    <view class="modal-actions">
+      <button class="btn-secondary" bindtap="closeAdd">取消</button>
+      <button class="btn-primary" bindtap="saveNewPart">保存</button>
+    </view>
+  </view>
+</view>
+
+<!-- 编辑部件弹窗 -->
+<view class="modal-wrapper" wx:if="{{showEditPart}}">
+  <view class="modal-mask" bindtap="closeEdit"></view>
+  <view class="modal-content">
+    <view class="modal-title">编辑保养部件</view>
+
+    <view class="form-group">
+      <view class="form-label">部件名称</view>
+      <view class="current-value">当前值：{{editName}}</view>
+      <input class="form-input" placeholder="输入新名称" placeholder-style="color:#555;" style="color:#fff;" cursor-spacing="120" adjust-position="{{true}}" bindinput="onEditName" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">更换周期（公里）</view>
+      <view class="current-value">当前值：{{editCycle}} km</view>
+      <input class="form-input" type="number" placeholder="输入新周期" placeholder-style="color:#555;" style="color:#fff;" cursor-spacing="120" adjust-position="{{true}}" bindinput="onEditCycle" />
+    </view>
+    <view class="form-group">
+      <view class="form-label">提醒阈值（公里）</view>
+      <view class="current-value">当前值：{{editThreshold}} km</view>
+      <input class="form-input" type="number" placeholder="输入新阈值" placeholder-style="color:#555;" style="color:#fff;" cursor-spacing="120" adjust-position="{{true}}" bindinput="onEditThreshold" />
+    </view>
+
+    <view class="modal-actions">
+      <button class="btn-secondary" bindtap="closeEdit">取消</button>
+      <button class="btn-primary" bindtap="saveEdit">保存</button>
+    </view>
+  </view>
+</view>

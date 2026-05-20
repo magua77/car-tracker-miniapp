@@ -1,0 +1,103 @@
+<!--pages/index/index.wxml - 首页-->
+<view class="container">
+
+  <!-- 首次使用引导 -->
+  <view class="guide-card card" wx:if="{{isFirstLaunch}}">
+    <view class="guide-icon">🚗</view>
+    <view class="guide-title">欢迎使用智能车况记录本</view>
+    <view class="guide-text">请先设置您的车辆当前总里程，开始智能车况管理</view>
+    <button class="btn-primary" bindtap="onGoToSettings">去设置总里程</button>
+  </view>
+
+  <!-- 顶部概览卡片 -->
+  <view class="overview-card card" wx:if="{{!isFirstLaunch}}">
+    <view class="overview-row">
+      <view class="overview-item">
+        <view class="overview-value">{{totalMileage}}</view>
+        <view class="overview-label">当前总里程 (km)</view>
+      </view>
+    </view>
+    <view class="overview-row">
+      <view class="overview-item">
+        <view class="overview-value">¥{{lastCostPerKm}}</view>
+        <view class="overview-label">最近每公里油费</view>
+      </view>
+      <view class="overview-divider"></view>
+      <view class="overview-item">
+        <view class="overview-value">¥{{monthActualCost}}</view>
+        <view class="overview-label">本月实际油费</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 保养提醒卡片 -->
+  <view class="maintenance-card card" wx:if="{{!isFirstLaunch && partsStatus.length > 0}}">
+    <view class="card-header">
+      <view class="card-title">保养提醒</view>
+      <view class="card-more" bindtap="onGoToMaintenance">查看全部 ›</view>
+    </view>
+    <view class="parts-list">
+      <view
+        class="part-item"
+        wx:for="{{partsStatus}}"
+        wx:key="id"
+        wx:if="{{index < 4}}"
+        data-id="{{item.id}}"
+        bindtap="onPartTap"
+      >
+        <view class="part-name">{{item.name}}</view>
+        <view class="part-status">
+          <view class="status-dot bg-{{item.status === 'overdue' ? 'overdue' : (item.status === 'danger' ? 'danger' : (item.status === 'unknown' ? 'warning' : 'normal'))}}"></view>
+          <view class="status-text status-{{item.status === 'overdue' ? 'overdue' : (item.status === 'danger' ? 'danger' : (item.status === 'unknown' ? 'warning' : 'normal'))}}">
+            <block wx:if="{{item.status === 'unknown'}}">未记录</block>
+            <block wx:elif="{{item.status === 'overdue'}}">已超{{-item.remainingKm}}km</block>
+            <block wx:else>剩{{item.remainingKm}}km</block>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近记录 -->
+  <view class="recent-card card" wx:if="{{!isFirstLaunch}}">
+    <view class="card-header">
+      <view class="card-title">最近记录</view>
+    </view>
+
+    <!-- 最近加油 -->
+    <view class="recent-item" wx:if="{{recentFuel}}">
+      <view class="recent-icon">⛽</view>
+      <view class="recent-info">
+        <view class="recent-title">加油 {{recentFuel.liters}}L</view>
+        <view class="recent-detail">¥{{recentFuel.totalPrice}} · {{recentFuel.mileage}}km · {{recentFuel.dateStr}}</view>
+      </view>
+      <view class="recent-tag" wx:if="{{recentFuel.isFullTank}}">已加满</view>
+    </view>
+
+    <!-- 最近驾驶 -->
+    <view class="recent-item" wx:if="{{recentDrive}}">
+      <view class="recent-icon">🛣️</view>
+      <view class="recent-info">
+        <view class="recent-title">驾驶 {{recentDrive.distance}}km</view>
+        <view class="recent-detail">{{recentDrive.duration}}分钟 · {{recentDrive.dateStr}}</view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{!recentFuel && !recentDrive}}">
+      <view class="text">暂无记录</view>
+    </view>
+  </view>
+
+</view>
+
+<!-- 底部操作栏 -->
+<view class="bottom-bar" wx:if="{{!isFirstLaunch}}">
+  <view class="bottom-btn btn-add" bindtap="onGoToRefuel">
+    <view class="bottom-btn-icon">➕</view>
+    <view class="bottom-btn-text">记一笔</view>
+  </view>
+  <view class="bottom-btn btn-drive" bindtap="onStartDrive">
+    <view class="bottom-btn-icon">🚗</view>
+    <view class="bottom-btn-text">出发</view>
+  </view>
+</view>

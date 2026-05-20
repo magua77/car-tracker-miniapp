@@ -1,0 +1,128 @@
+<!--pages/add-record/add-record.wxml - 记一笔页面-->
+
+<view class="container">
+
+  <!-- 类型切换 -->
+  <view class="type-tabs">
+    <view
+      class="type-tab {{type === 'fuel' ? 'active' : ''}}"
+      data-type="fuel"
+      bindtap="switchType"
+    >⛽ 加油记录</view>
+    <view
+      class="type-tab {{type === 'maintenance' ? 'active' : ''}}"
+      data-type="maintenance"
+      bindtap="switchType"
+    >🔧 保养更换</view>
+  </view>
+
+  <!-- 加油表单 -->
+  <view class="card" wx:if="{{type === 'fuel'}}">
+    <view class="card-title">加油记录</view>
+
+    <view class="form-group">
+      <view class="form-label">日期</view>
+      <picker mode="date" value="{{fuelDate}}" bindchange="onFuelDateChange">
+        <view class="form-input">{{fuelDate || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">加油量（升）</view>
+      <input
+        class="form-input"
+        type="digit"
+        placeholder="例如：45.5"
+        placeholder-style="color:#555;"
+        style="color:#fff;"
+        cursor-spacing="120"
+        adjust-position="{{true}}"
+        bindinput="onLitersInput"
+      />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">单价（元/升）</view>
+      <input
+        class="form-input"
+        type="digit"
+        placeholder="例如：7.85"
+        placeholder-style="color:#555;"
+        style="color:#fff;"
+        cursor-spacing="120"
+        adjust-position="{{true}}"
+        bindinput="onUnitPriceInput"
+      />
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">总价（自动计算）</view>
+      <view class="form-input form-input-readonly">¥{{totalPrice}}</view>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">当前里程数（公里）</view>
+      <input
+        class="form-input"
+        type="digit"
+        placeholder="例如：56800"
+        placeholder-style="color:#555;"
+        style="color:#fff;"
+        cursor-spacing="120"
+        adjust-position="{{true}}"
+        bindinput="onMileageInput"
+      />
+    </view>
+
+    <view class="form-group checkbox-group">
+      <label class="checkbox-label">
+        <checkbox value="1" checked="{{isFullTank}}" bindchange="onFullTankChange" />
+        <text class="checkbox-text">已加满</text>
+      </label>
+      <view class="checkbox-hint">勾选后自动计算每公里油费</view>
+    </view>
+
+    <button class="btn-primary submit-btn" bindtap="submitFuel">保存加油记录</button>
+  </view>
+
+  <!-- 保养表单 -->
+  <view class="card" wx:if="{{type === 'maintenance'}}">
+    <view class="card-title">保养更换记录</view>
+    <view class="card-subtitle">当前总里程：{{currentMileage}} km</view>
+
+    <view class="form-group">
+      <view class="form-label">日期</view>
+      <picker mode="date" value="{{maintenanceDate}}" bindchange="onMaintenanceDateChange">
+        <view class="form-input">{{maintenanceDate || '请选择日期'}}</view>
+      </picker>
+    </view>
+
+    <view class="form-group">
+      <view class="form-label">选择保养部件</view>
+      <picker mode="selector" range="{{parts}}" range-key="name" bindchange="onPartSelect">
+        <view class="form-input picker-input">
+          <block wx:if="{{selectedPartIndex >= 0}}">
+            {{parts[selectedPartIndex].name}}
+          </block>
+          <block wx:else>
+            <text class="placeholder">请选择部件</text>
+          </block>
+        </view>
+      </picker>
+    </view>
+
+    <view class="part-preview" wx:if="{{selectedPartIndex >= 0}}">
+      <view class="preview-row">
+        <text class="preview-label">更换周期：</text>
+        <text class="preview-value">{{parts[selectedPartIndex].cycleKm}} km</text>
+      </view>
+      <view class="preview-row">
+        <text class="preview-label">上次更换里程：</text>
+        <text class="preview-value">{{parts[selectedPartIndex].lastReplaceMileage || '未记录'}} km</text>
+      </view>
+    </view>
+
+    <button class="btn-primary submit-btn" bindtap="submitMaintenance">确认更换</button>
+  </view>
+
+</view>

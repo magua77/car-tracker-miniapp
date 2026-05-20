@@ -1,0 +1,143 @@
+<!--pages/settings/settings.wxml - 设置页面-->
+
+<view class="container">
+
+  <!-- 里程管理 -->
+  <view class="section">
+    <view class="section-title">里程管理</view>
+
+    <!-- 首次设置 -->
+    <view class="card" wx:if="{{totalMileage === '0.0'}}">
+      <view class="first-set-hint">
+        <view class="hint-icon">🔢</view>
+        <view class="hint-text">请设置您车辆仪表盘上的当前总里程，作为基准值</view>
+        <button class="btn-primary first-set-btn" bindtap="showFirstSet">设置初始里程</button>
+      </view>
+    </view>
+
+    <!-- 里程概览 -->
+    <view class="mileage-cards" wx:if="{{totalMileage !== '0.0'}}">
+      <view class="card">
+        <view class="card-row">
+          <view class="card-cell">
+            <view class="cell-value highlight">{{totalMileage}}</view>
+            <view class="cell-label">当前总里程 (km)</view>
+          </view>
+        </view>
+
+        <view class="card-divider"></view>
+
+        <view class="card-row">
+          <view class="card-cell">
+            <view class="cell-value">{{gpsMileage}}</view>
+            <view class="cell-label">GPS 累加里程</view>
+          </view>
+          <view class="card-cell">
+            <view class="cell-value">{{calibrationMileage}}</view>
+            <view class="cell-label">仪表盘校准里程</view>
+          </view>
+        </view>
+
+        <view class="card-divider"></view>
+
+        <view class="card-row">
+          <view class="card-cell">
+            <view class="cell-value deviation">{{deviation}} km</view>
+            <view class="cell-label">偏差值</view>
+          </view>
+          <view class="card-cell">
+            <view class="cell-value deviation">{{deviationRate}}%</view>
+            <view class="cell-label">偏差率</view>
+          </view>
+        </view>
+      </view>
+
+      <button class="calibrate-btn" bindtap="showCalibrate">
+        📏 手动校准总里程
+      </button>
+    </view>
+  </view>
+
+  <!-- 校准历史 -->
+  <view class="section" wx:if="{{mileageHistory.length > 0}}">
+    <view class="section-title">校准历史</view>
+    <view class="card">
+      <view class="history-item" wx:for="{{mileageHistory}}" wx:key="index">
+        <view class="history-row">
+          <text class="history-date">{{item.dateDisplay || item.dateStr || item.date}}</text>
+        </view>
+        <view class="history-row">
+          <text class="history-label">仪表盘里程：</text>
+          <text class="history-value">{{item.calibrationMileageStr || item.calibrationMileage}} km</text>
+        </view>
+        <view class="history-row">
+          <text class="history-label">GPS累加里程：</text>
+          <text class="history-value">{{item.gpsMileageStr || item.gpsMileage}} km</text>
+        </view>
+        <view class="history-row">
+          <text class="history-label">偏差率：</text>
+          <text class="history-value deviation">{{item.deviationRateStr}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="section">
+    <view class="section-title">快捷入口</view>
+    <view class="card">
+      <view class="menu-item" bindtap="goToFuelRecords">
+        <text>⛽ 加油记录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+      <view class="menu-item" bindtap="goToDrivingRecords">
+        <text>🛣️ 行驶记录</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 危险操作 -->
+  <view class="section">
+    <view class="section-title">数据管理</view>
+    <view class="card">
+      <view class="menu-item danger" bindtap="clearAllData">
+        <text>⚠️ 清除所有数据</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+</view>
+
+<!-- 校准弹窗 -->
+<view class="modal-wrapper" wx:if="{{showCalibrate}}">
+  <view class="modal-mask" bindtap="closeCalibrate"></view>
+  <view class="modal-content">
+    <view class="modal-title">校准总里程</view>
+    <view class="modal-text">请输入仪表盘当前显示的真实总里程</view>
+
+    <view class="form-group">
+      <input
+        class="form-input calibrate-input"
+        type="digit"
+        placeholder="输入仪表盘总里程 (km)"
+        placeholder-style="color:#555;"
+        style="color:#4ecdc4; text-align:center; font-weight:700; font-size:40rpx;"
+        cursor-spacing="120"
+        adjust-position="{{true}}"
+        bindinput="onCalibrateInput"
+        focus="{{true}}"
+      />
+    </view>
+
+    <view class="calibrate-hint">
+      校准后将自动等比例调整所有保养部件的"上次更换里程"，保持相对关系不变
+    </view>
+
+    <view class="modal-actions">
+      <button class="btn-secondary" bindtap="closeCalibrate">取消</button>
+      <button class="btn-primary" bindtap="submitCalibrate">确认校准</button>
+    </view>
+  </view>
+</view>

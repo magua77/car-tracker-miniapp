@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/refuel/refuel",
+    "pages/statistics/statistics",
+    "pages/maintenance/maintenance",
+    "pages/settings/settings",
+    "pages/driving/driving",
+    "pages/add-record/add-record"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#080c18",
+    "navigationBarTitleText": "going go",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#080c18"
+  },
+  "tabBar": {
+    "color": "#636366",
+    "selectedColor": "#d1d1d6",
+    "backgroundColor": "#111111",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/home.png",
+        "selectedIconPath": "images/home-active.png"
+      },
+      {
+        "pagePath": "pages/statistics/statistics",
+        "text": "统计",
+        "iconPath": "images/chart.png",
+        "selectedIconPath": "images/chart-active.png"
+      },
+      {
+        "pagePath": "pages/maintenance/maintenance",
+        "text": "保养",
+        "iconPath": "images/wrench.png",
+        "selectedIconPath": "images/wrench-active.png"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "text": "设置",
+        "iconPath": "images/settings.png",
+        "selectedIconPath": "images/settings-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于记录您的驾驶行程里程"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}
